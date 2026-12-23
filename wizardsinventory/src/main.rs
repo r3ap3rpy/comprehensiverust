@@ -48,3 +48,49 @@ fn main() {
     merlin.cast_spell("Fireball");
     merlin.cast_spell("FrozenOrb");
 }
+
+#[cfg(test)]
+mod tests {
+use super::*;
+#[test]
+fn test_add_spell() {
+let mut wizard = Wizard::new(10);let spell = Spell { name: String::from("Fireball"), cost: 5, uses: 3 };
+wizard.add_spell(spell);
+assert_eq!(wizard.spells.len(), 1);
+}
+#[test]
+fn test_cast_spell() {
+let mut wizard = Wizard::new(10);
+let spell = Spell { name: String::from("Fireball"), cost: 5, uses: 3 };
+wizard.add_spell(spell);
+wizard.cast_spell("Fireball");
+assert_eq!(wizard.mana, 5);
+assert_eq!(wizard.spells.len(), 1);
+assert_eq!(wizard.spells[0].uses, 2);
+}
+#[test]
+fn test_cast_spell_insufficient_mana() {
+let mut wizard = Wizard::new(10);
+let spell = Spell { name: String::from("Fireball"), cost: 15, uses: 3 };
+wizard.add_spell(spell);
+wizard.cast_spell("Fireball");
+assert_eq!(wizard.mana, 10);
+assert_eq!(wizard.spells.len(), 1);
+assert_eq!(wizard.spells[0].uses, 3);
+}
+#[test]
+fn test_cast_spell_not_found() {
+let mut wizard = Wizard::new(10);
+wizard.cast_spell("Fireball");
+assert_eq!(wizard.mana, 10);
+}
+#[test]
+fn test_cast_spell_removal() {
+let mut wizard = Wizard::new(10);
+let spell = Spell { name: String::from("Fireball"), cost: 5, uses: 1 };
+wizard.add_spell(spell);
+wizard.cast_spell("Fireball");
+assert_eq!(wizard.mana, 5);
+assert_eq!(wizard.spells.len(), 0);
+}
+}
